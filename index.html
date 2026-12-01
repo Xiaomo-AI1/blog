@@ -542,7 +542,11 @@ function renderDataTool(tool){
     }else if(inp.type==='textarea'){
       inner='<textarea id="d_'+inp.id+'" placeholder="'+(inp.ph||'')+'">'+(inp.def||'')+'</textarea>';
     }else if(inp.type==='text'){
-      inner='<input id="d_'+inp.id+'" placeholder="'+(inp.ph||'')+'"'+(inp.def!==undefined?' value="'+inp.def+'"':'')+'>';
+      if(String(inp.def||'').indexOf('\n')>=0){
+        inner='<textarea id="d_'+inp.id+'" placeholder="'+(inp.ph||'')+'">'+(inp.def||'')+'</textarea>';
+      }else{
+        inner='<input id="d_'+inp.id+'" placeholder="'+(inp.ph||'')+'"'+(inp.def!==undefined?' value="'+inp.def+'"':'')+'>';
+      }
     }else{
       inner='<input id="d_'+inp.id+'" inputmode="decimal" placeholder="'+(inp.ph||'')+'"'+(inp.def!==undefined?' value="'+inp.def+'"':'')+'>';
     }
