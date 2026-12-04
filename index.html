@@ -4308,7 +4308,7 @@ TOOLS.push(
    {id:"target", label:"目标日期", type:"text", def:"2026-12-25", ph:"YYYY-MM-DD"},
    {id:"ref", label:"基准日期", type:"text", def:"2026-10-18", ph:"YYYY-MM-DD"}
   ],
-  run:"var t1=Date.parse(target),t2=Date.parse(ref); if(isNaN(t1)||isNaN(t2)) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var diff=Math.round((t1-t2)/86400000); if(diff<0) return {ok:true,html:'<div class=big>已过去 '+(-diff)+' 天</div>'}; if(diff===0) return {ok:true,html:'<div class=big>就是今天！</div>'}; return {ok:true,html:'<div class=big>还有 '+diff+' 天</div>'};",
+  run:"function pd(s){var p=String(s).trim().split('-');if(p.length!==3)return null;var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);if(!isFinite(y)||!isFinite(m)||!isFinite(d)||Math.floor(y)!==y||Math.floor(m)!==m||Math.floor(d)!==d||y<1||y>9999||m<1||m>12||d<1||d>31)return null;var t=Date.UTC(y,m-1,d);var z=new Date(t);if(z.getUTCFullYear()!==y||z.getUTCMonth()!==m-1||z.getUTCDate()!==d)return null;return t;}var t1=pd(target),t2=pd(ref); if(t1===null||t2===null) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var diff=Math.round((t1-t2)/86400000); if(diff<0) return {ok:true,html:'<div class=big>已过去 '+(-diff)+' 天</div>'}; if(diff===0) return {ok:true,html:'<div class=big>就是今天！</div>'}; return {ok:true,html:'<div class=big>还有 '+diff+' 天</div>'};",
   test:{inputs:{target:"2026-12-25",ref:"2026-10-18"}, expect:"还有 68 天"}},
  {id:"sjcountup", cat:"sjrq", icon:"⏱️", name:"正计时", desc:"从某日期到现在过去了多少天",
   formula:"已过天数 = (基准日期 − 起始日期) ÷ 86400000",
@@ -4316,7 +4316,7 @@ TOOLS.push(
    {id:"start", label:"起始日期", type:"text", def:"2026-01-01", ph:"YYYY-MM-DD"},
    {id:"ref", label:"基准日期", type:"text", def:"2026-10-18", ph:"YYYY-MM-DD"}
   ],
-  run:"var t1=Date.parse(start),t2=Date.parse(ref); if(isNaN(t1)||isNaN(t2)) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var diff=Math.round((t2-t1)/86400000); if(diff<0) return {ok:false,msg:'起始日期不能晚于基准日期'}; return {ok:true,html:'<div class=big>已过去 '+diff+' 天</div>'};",
+  run:"function pd(s){var p=String(s).trim().split('-');if(p.length!==3)return null;var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);if(!isFinite(y)||!isFinite(m)||!isFinite(d)||Math.floor(y)!==y||Math.floor(m)!==m||Math.floor(d)!==d||y<1||y>9999||m<1||m>12||d<1||d>31)return null;var t=Date.UTC(y,m-1,d);var z=new Date(t);if(z.getUTCFullYear()!==y||z.getUTCMonth()!==m-1||z.getUTCDate()!==d)return null;return t;}var t1=pd(start),t2=pd(ref); if(t1===null||t2===null) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var diff=Math.round((t2-t1)/86400000); if(diff<0) return {ok:false,msg:'起始日期不能晚于基准日期'}; return {ok:true,html:'<div class=big>已过去 '+diff+' 天</div>'};",
   test:{inputs:{start:"2026-01-01",ref:"2026-10-18"}, expect:"已过去 290 天"}},
  {id:"sjxingzuo", cat:"sjrq", icon:"♈", name:"星座查询", desc:"按出生月日查星座",
   formula:"按黄道十二宫日期区间划分",
@@ -4352,7 +4352,7 @@ TOOLS.push(
   inputs:[
    {id:"last", label:"末次月经第一天", type:"text", def:"2026-01-01", ph:"YYYY-MM-DD"}
   ],
-  run:"var t=Date.parse(last); if(isNaN(t)) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var dd=new Date(t+280*86400000); function f2(x){return String(x).padStart(2,'0');} var s=dd.getUTCFullYear()+'-'+f2(dd.getUTCMonth()+1)+'-'+f2(dd.getUTCDate()); return {ok:true,html:'<div class=big>预产期 '+s+'</div><div class=row>仅供参考，请遵医嘱</div>'};",
+  run:"function pd(s){var p=String(s).trim().split('-');if(p.length!==3)return null;var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);if(!isFinite(y)||!isFinite(m)||!isFinite(d)||Math.floor(y)!==y||Math.floor(m)!==m||Math.floor(d)!==d||y<1||y>9999||m<1||m>12||d<1||d>31)return null;var t=Date.UTC(y,m-1,d);var z=new Date(t);if(z.getUTCFullYear()!==y||z.getUTCMonth()!==m-1||z.getUTCDate()!==d)return null;return t;}var t=pd(last); if(t===null) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var dd=new Date(t+280*86400000); function f2(x){return String(x).padStart(2,'0');} var s=dd.getUTCFullYear()+'-'+f2(dd.getUTCMonth()+1)+'-'+f2(dd.getUTCDate()); return {ok:true,html:'<div class=big>预产期 '+s+'</div><div class=row>仅供参考，请遵医嘱</div>'};",
   test:{inputs:{last:"2026-01-01"}, expect:"2026-10-08"}},
  {id:"sjretire", cat:"sjrq", icon:"🏖️", name:"退休倒计时", desc:"距退休还有多少天",
   formula:"退休日期 = 出生日期 + 退休年龄（年）",
@@ -4361,21 +4361,21 @@ TOOLS.push(
    {id:"age", label:"退休年龄", def:"60", min:40, max:80},
    {id:"ref", label:"基准日期", type:"text", def:"2026-10-18", ph:"YYYY-MM-DD"}
   ],
-  run:"var b=Date.parse(birth),r=Date.parse(ref); if(isNaN(b)||isNaN(r)) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; if(Math.floor(age)!==age||!(age>=1&&age<=120)) return {ok:false,msg:'退休年龄须为 1–120 的整数'}; var bd=new Date(b); var rd=new Date(Date.UTC(bd.getUTCFullYear()+age,bd.getUTCMonth(),bd.getUTCDate())); var diff=Math.round((rd.getTime()-r)/86400000); function f2(x){return String(x).padStart(2,'0');} var rs=rd.getUTCFullYear()+'-'+f2(rd.getUTCMonth()+1)+'-'+f2(rd.getUTCDate()); if(diff<0) return {ok:true,html:'<div class=big>已退休 '+(-diff)+' 天</div>'}; return {ok:true,html:'<div class=big>距退休还有 '+diff+' 天</div><div class=row>退休日期 '+rs+'（约'+(diff/365).toFixed(1)+'年）</div>'};",
+  run:"function pd(s){var p=String(s).trim().split('-');if(p.length!==3)return null;var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);if(!isFinite(y)||!isFinite(m)||!isFinite(d)||Math.floor(y)!==y||Math.floor(m)!==m||Math.floor(d)!==d||y<1||y>9999||m<1||m>12||d<1||d>31)return null;var t=Date.UTC(y,m-1,d);var z=new Date(t);if(z.getUTCFullYear()!==y||z.getUTCMonth()!==m-1||z.getUTCDate()!==d)return null;return t;}var b=pd(birth),r=pd(ref); if(b===null||r===null) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; if(Math.floor(age)!==age||!(age>=1&&age<=120)) return {ok:false,msg:'退休年龄须为 1–120 的整数'}; var bd=new Date(b); var ry=bd.getUTCFullYear()+age,rm=bd.getUTCMonth(),rd0=bd.getUTCDate(); var dimR=new Date(Date.UTC(ry,rm+1,0)).getUTCDate(); var rd=new Date(Date.UTC(ry,rm,Math.min(rd0,dimR))); var diff=Math.round((rd.getTime()-r)/86400000); function f2(x){return String(x).padStart(2,'0');} var rs=rd.getUTCFullYear()+'-'+f2(rd.getUTCMonth()+1)+'-'+f2(rd.getUTCDate()); if(diff<0) return {ok:true,html:'<div class=big>已退休 '+(-diff)+' 天</div>'}; return {ok:true,html:'<div class=big>距退休还有 '+diff+' 天</div><div class=row>退休日期 '+rs+'（约'+(diff/365).toFixed(1)+'年）</div>'};",
   test:{inputs:{birth:"1990-05-20",age:60,ref:"2026-10-18"}, expect:"8615 天"}},
  {id:"sjchunjie", cat:"sjrq", icon:"🧧", name:"春节倒计时", desc:"距下一个春节还有多少天",
   formula:"查春节日期表，取基准日期之后最近的一个",
   inputs:[
    {id:"ref", label:"基准日期", type:"text", def:"2026-01-01", ph:"YYYY-MM-DD"}
   ],
-  run:"var CJ=['2024-02-10','2025-01-29','2026-02-17','2027-02-06','2028-01-26','2029-02-13','2030-02-03','2031-01-23']; var r=Date.parse(ref); if(isNaN(r)) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; for(var i=0;i<CJ.length;i++){var t=Date.parse(CJ[i]); if(t>=r){var diff=Math.round((t-r)/86400000); if(diff===0) return {ok:true,html:'<div class=big>今天就是春节！🧧</div>'}; return {ok:true,html:'<div class=big>距春节（'+CJ[i]+'）还有 '+diff+' 天</div>'};}} return {ok:false,msg:'超出日期表范围（2024–2031）'};",
+  run:"var CJ=['2024-02-10','2025-01-29','2026-02-17','2027-02-06','2028-01-26','2029-02-13','2030-02-03','2031-01-23']; function pd(s){var p=String(s).trim().split('-');if(p.length!==3)return null;var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);if(!isFinite(y)||!isFinite(m)||!isFinite(d)||Math.floor(y)!==y||Math.floor(m)!==m||Math.floor(d)!==d||y<1||y>9999||m<1||m>12||d<1||d>31)return null;var t=Date.UTC(y,m-1,d);var z=new Date(t);if(z.getUTCFullYear()!==y||z.getUTCMonth()!==m-1||z.getUTCDate()!==d)return null;return t;}var r=pd(ref); if(r===null) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; for(var i=0;i<CJ.length;i++){var t=Date.parse(CJ[i]); if(t>=r){var diff=Math.round((t-r)/86400000); if(diff===0) return {ok:true,html:'<div class=big>今天就是春节！🧧</div>'}; return {ok:true,html:'<div class=big>距春节（'+CJ[i]+'）还有 '+diff+' 天</div>'};}} return {ok:false,msg:'超出日期表范围（2024–2031）'};",
   test:{inputs:{ref:"2026-01-01"}, expect:"还有 47 天"}},
  {id:"sjguoqing", cat:"sjrq", icon:"🇨🇳", name:"国庆倒计时", desc:"距下一个国庆节还有多少天",
   formula:"每年10月1日，取基准日期之后最近的一个",
   inputs:[
    {id:"ref", label:"基准日期", type:"text", def:"2026-10-18", ph:"YYYY-MM-DD"}
   ],
-  run:"var r=Date.parse(ref); if(isNaN(r)) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var y=new Date(r).getUTCFullYear(); var g=Date.parse(y+'-10-01'); if(g<=r)g=Date.parse((y+1)+'-10-01'); var diff=Math.round((g-r)/86400000); return {ok:true,html:'<div class=big>距国庆节还有 '+diff+' 天</div>'};",
+  run:"function pd(s){var p=String(s).trim().split('-');if(p.length!==3)return null;var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);if(!isFinite(y)||!isFinite(m)||!isFinite(d)||Math.floor(y)!==y||Math.floor(m)!==m||Math.floor(d)!==d||y<1||y>9999||m<1||m>12||d<1||d>31)return null;var t=Date.UTC(y,m-1,d);var z=new Date(t);if(z.getUTCFullYear()!==y||z.getUTCMonth()!==m-1||z.getUTCDate()!==d)return null;return t;}var r=pd(ref); if(r===null) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var y=new Date(r).getUTCFullYear(); var g=Date.UTC(y,9,1); if(g<=r)g=Date.UTC(y+1,9,1); var diff=Math.round((g-r)/86400000); return {ok:true,html:'<div class=big>距国庆节还有 '+diff+' 天</div>'};",
   test:{inputs:{ref:"2026-10-18"}, expect:"还有 348 天"}},
  {id:"sjjieqi", cat:"sjrq", icon:"🌾", name:"24节气查询", desc:"查某月日当前处于哪个节气",
   formula:"按节气大致日期表匹配（简化版）",
@@ -4392,7 +4392,7 @@ TOOLS.push(
    {id:"day", label:"出生日期", def:"15", min:1, max:31},
    {id:"ref", label:"基准日期", type:"text", def:"2026-10-18", ph:"YYYY-MM-DD"}
   ],
-  run:"function f2(x){return String(x).padStart(2,'0');} var dimB=[31,29,31,30,31,30,31,31,30,31,30,31]; if(!(m>=1&&m<=12)||!(day>=1&&day<=dimB[m-1])) return {ok:false,msg:'出生月日不合法（2月最多29日，小月最多30日）'}; var r=Date.parse(ref); if(isNaN(r)) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var y=new Date(r).getUTCFullYear(); var b=Date.parse(y+'-'+f2(m)+'-'+f2(day)); if(isNaN(b))b=Date.parse(y+'-02-28'); if(b<r){y++;b=Date.parse(y+'-'+f2(m)+'-'+f2(day)); if(isNaN(b))b=Date.parse(y+'-02-28');} var diff=Math.round((b-r)/86400000); if(diff===0) return {ok:true,html:'<div class=big>生日快乐！🎂</div>'}; return {ok:true,html:'<div class=big>距生日还有 '+diff+' 天</div>'};",
+  run:"function f2(x){return String(x).padStart(2,'0');} function pd(s){var p=String(s).trim().split('-');if(p.length!==3)return null;var y=Number(p[0]),m2=Number(p[1]),d=Number(p[2]);if(!isFinite(y)||!isFinite(m2)||!isFinite(d)||Math.floor(y)!==y||Math.floor(m2)!==m2||Math.floor(d)!==d||y<1||y>9999||m2<1||m2>12||d<1||d>31)return null;var t=Date.UTC(y,m2-1,d);var z=new Date(t);if(z.getUTCFullYear()!==y||z.getUTCMonth()!==m2-1||z.getUTCDate()!==d)return null;return t;} function leapY(y){return (y%4===0&&y%100!==0)||y%400===0;} function bdY(y){var d=day; if(m===2&&day===29&&!leapY(y))d=28; return Date.UTC(y,m-1,d);} var dimB=[31,29,31,30,31,30,31,31,30,31,30,31]; if(!(m>=1&&m<=12)||!(day>=1&&day<=dimB[m-1])) return {ok:false,msg:'出生月日不合法（2月最多29日，小月最多30日）'}; var r=pd(ref); if(r===null) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var y=new Date(r).getUTCFullYear(); var b=bdY(y); if(b<r){y++;b=bdY(y);} var diff=Math.round((b-r)/86400000); if(diff===0) return {ok:true,html:'<div class=big>生日快乐！🎂</div>'}; return {ok:true,html:'<div class=big>距生日还有 '+diff+' 天</div>'};",
   test:{inputs:{m:6,day:15,ref:"2026-10-18"}, expect:"还有 240 天"}}
 );
 
@@ -4403,7 +4403,7 @@ TOOLS.push(
    {id:"start", label:"起始日期", type:"text", def:"2020-01-01", ph:"YYYY-MM-DD"},
    {id:"ref", label:"基准日期", type:"text", def:"2026-10-18", ph:"YYYY-MM-DD"}
   ],
-  run:"var t1=Date.parse(start),t2=Date.parse(ref); if(isNaN(t1)||isNaN(t2)) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var diff=Math.round((t2-t1)/86400000); if(diff<0) return {ok:false,msg:'起始日期不能晚于基准日期'}; return {ok:true,html:'<div class=big>已经 '+diff+' 天</div><div class=row>这是第 '+(diff+1)+' 天</div>'};",
+  run:"function pd(s){var p=String(s).trim().split('-');if(p.length!==3)return null;var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);if(!isFinite(y)||!isFinite(m)||!isFinite(d)||Math.floor(y)!==y||Math.floor(m)!==m||Math.floor(d)!==d||y<1||y>9999||m<1||m>12||d<1||d>31)return null;var t=Date.UTC(y,m-1,d);var z=new Date(t);if(z.getUTCFullYear()!==y||z.getUTCMonth()!==m-1||z.getUTCDate()!==d)return null;return t;}var t1=pd(start),t2=pd(ref); if(t1===null||t2===null) return {ok:false,msg:'日期格式应为YYYY-MM-DD'}; var diff=Math.round((t2-t1)/86400000); if(diff<0) return {ok:false,msg:'起始日期不能晚于基准日期'}; return {ok:true,html:'<div class=big>已经 '+diff+' 天</div><div class=row>这是第 '+(diff+1)+' 天</div>'};",
   test:{inputs:{start:"2020-01-01",ref:"2026-10-18"}, expect:"已经 2482 天"}},
  {id:"sjshichen", cat:"sjrq", icon:"🏮", name:"时辰换算", desc:"现代小时换算成古代时辰",
   formula:"每2小时一个时辰，23点起为子时",
